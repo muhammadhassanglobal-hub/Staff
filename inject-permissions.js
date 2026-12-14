@@ -25,3 +25,24 @@ for (const p of perms) {
 
 fs.writeFileSync(manifestPath, xml, 'utf8');
 console.log('Injected Camera & Biometric permissions into AndroidManifest.xml');
+
+// Copy custom app launcher icons into android/app/src/main/res
+const srcResDir = path.join(__dirname, 'assets', 'android-res');
+const dstResDir = path.join(__dirname, 'android', 'app', 'src', 'main', 'res');
+function copyRecursive(src, dst) {
+  if (!fs.existsSync(src)) return;
+  fs.mkdirSync(dst, { recursive: true });
+  for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    const s = path.join(src, entry.name);
+    const d = path.join(dst, entry.name);
+    if (entry.isDirectory()) {
+      copyRecursive(s, d);
+    } else {
+      fs.copyFileSync(s, d);
+    }
+  }
+}
+if (fs.existsSync(srcResDir) && fs.existsSync(dstResDir)) {
+  copyRecursive(srcResDir, dstResDir);
+  console.log('Applied custom Android launcher icons to android/app/src/main/res');
+}

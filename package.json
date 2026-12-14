@@ -1,6 +1,6 @@
 {
   "name": "enterprise-biometric-payroll-android",
-  "version": "3.6.0",
+  "version": "3.5.0",
   "description": "100% Offline Enterprise AI Face Attendance (Owner-Only Fingerprint Admin Lock), Custom Shift Hours & 1-Click Payroll Android App",
   "scripts": {
     "init:android": "npx cap add android && npx cap sync android",
@@ -11,7 +11,7 @@
     "@capacitor/android": "^6.1.2",
     "@capacitor/camera": "^6.0.2",
     "@capacitor/core": "^6.1.2",
-    "capacitor-native-biometric": "^4.2.2"
+    "@capgo/capacitor-native-biometric": "^6.0.4"
   },
   "devDependencies": {
     "@capacitor/cli": "^6.1.2"

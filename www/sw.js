@@ -1,4 +1,4 @@
-const CACHE_NAME = 'enterprise-payroll-offline-v3.6';
+const CACHE_NAME = 'enterprise-payroll-offline-v3.5';
 const ASSETS = [
   './',
   './index.html',
